@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="">
+    <title>Detailing STD | Детейлинг в Мозыре</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #ffffff; margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        h1, h2, h3, .font-oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .split-image { background-image: url('images/hero.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; }
+        .split-image::after { content: ''; position: absolute; top: 0; left: 0; width: 30%; height: 100%; background: linear-gradient(to right, #0a0a0a 0%, transparent 100%); }
+        .btn-accent { background: #ffffff; color: #000000; transition: all 0.3s ease; border: 2px solid #ffffff; }
+        .btn-accent:hover { background: transparent; color: #ffffff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); }
+        .accent-line { width: 60px; height: 4px; background-color: #dc2626; margin-bottom: 20px; }
+        .form-input { background: #111; border: 1px solid #333; color: white; transition: border 0.3s; }
+        .form-input:focus { outline: none; border-color: #dc2626; }
+        .custom-checkbox { appearance: none; background-color: #111; border: 1px solid #333; padding: 0; display: inline-block; position: relative; width: 1.2em; height: 1.2em; border-radius: 3px; cursor: pointer; margin-right: 8px; vertical-align: middle; top: -2px; }
+        .custom-checkbox:checked { background-color: #dc2626; border-color: #dc2626; }
+        .custom-checkbox:checked::after { content: '\2714'; font-size: 0.8em; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; }
+        .gallery-preview img { transition: transform 0.7s ease; }
+        .gallery-preview:hover img { transform: scale(1.1); }
+        .gallery-item img { transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.3s; }
+        .gallery-item:hover::after { background: rgba(0,0,0,0.2); }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #mobileMenu { transform: translateX(100%); transition: transform 0.3s ease; }
+        #mobileMenu.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ================= ГЛАВНАЯ СТРАНИЦА ================= -->
+    <div id="page-home" class="page-section active">
+        <nav class="absolute w-full z-50 top-0 left-0">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between h-24">
+                    <div class="flex-shrink-0">
+                        <a href="#" onclick="showPage('home')" class="font-oswald text-3xl font-bold tracking-widest text-white">
+                            DETAILING<span class="text-gray-500"> STD</span>
+                        </a>
+                    </div>
+                    <div class="hidden lg:flex space-x-10">
+                        <a href="#services" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Услуги</a>
+                        <a href="#" onclick="showPage('portfolio'); return false;" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Работы</a>
+                        <a href="#contacts" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Контакты</a>
+                    </div>
+                    <div class="hidden lg:flex">
+                        <a href="#contacts" class="text-sm font-bold uppercase tracking-wider border-b-2 border-red-600 pb-1 hover:text-red-500 hover:border-red-500 transition-colors">
+                            Записаться
+                        </a>
+                    </div>
+                    <button id="burgerBtn" class="lg:hidden text-white text-2xl" aria-label="Меню">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="fixed top-0 right-0 w-64 h-full bg-[#111] z-[60] p-6 flex flex-col gap-6 lg:hidden">
+            <button id="closeMenuBtn" class="self-end text-2xl text-white" aria-label="Закрыть">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#services" onclick="closeMenu()" class="text-lg font-semibold uppercase">Услуги</a>
+            <a href="#" onclick="showPage('portfolio'); closeMenu(); return false;" class="text-lg font-semibold uppercase">Работы</a>
+            <a href="#contacts" onclick="closeMenu()" class="text-lg font-semibold uppercase">Контакты</a>
+            <a href="#contacts" onclick="closeMenu()" class="text-lg font-bold uppercase text-red-500">Записаться</a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row min-h-[100dvh]">
+            <div class="w-full lg:w-1/2 flex items-center justify-center px-6 sm:px-12 lg:px-20 pt-32 pb-16 lg:py-0 relative z-10">
+                <div class="max-w-xl w-full">
+                    <div class="accent-line"></div>
+                    <p class="text-gray-400 text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-4">
+                        Премиальный детейлинг в Мозыре
+                    </p>
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.1] mb-6 text-white">
+                        Защита <br> и блеск <br> вашего <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500">авто</span>
+                    </h1>
+                    <p class="text-gray-400 text-base md:text-lg mb-10 leading-relaxed max-w-md">
+                        Тонировка, керамика, антигравийная пленка и полировка. Возвращаем машине заводской вид и защищаем на годы вперед.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contacts" class="btn-accent px-8 py-4 text-center font-bold text-sm uppercase tracking-wider">
+                            Оставить заявку
+                        </a>
+                        <a href="#services" class="flex items-center justify-center px-8 py-4 border-2 border-gray-700 text-gray-300 font-bold text-sm uppercase tracking-wider hover:border-gray-500 hover:text-white transition-colors">
+                            Узнать цены
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 h-[50vh] lg:h-auto split-image"></div>
+        </div>
+
+        <section id="services" class="py-24 bg-[#0a0a0a] relative z-10 border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="mb-16 md:mb-20 text-center lg:text-left">
+                    <div class="accent-line mx-auto lg:mx-0"></div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                        Наши <span class="text-gray-500">услуги</span>
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl text-sm md:text-base mx-auto lg:mx-0">
+                        Полный спектр детейлинг-услуг для защиты и эстетики вашего автомобиля.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-layer-group text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Тонировка</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Качественная тонировка авто любой сложности с гарантией.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400">Седан от <strong class="text-white text-base">250 BYN</strong></span>
+                                <span class="text-xs text-gray-400">Универсал от <strong class="text-white text-base">300 BYN</strong></span>
+                            </div>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-shield-halved text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Антигравийная пленка</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Оклейка кузова защитной пленкой. Защита от сколов и царапин.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400">Зоны риска от <strong class="text-white text-base">800 BYN</strong></span>
+                                <span class="text-xs text-gray-500 mt-1">Полная оклейка — по запросу</span>
+                            </div>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-droplet text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Керамика</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Нанесение керамического покрытия. Гидрофобный эффект.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <span class="text-xs text-gray-400">От <strong class="text-white text-base">250 BYN</strong></span>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-lightbulb text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Полировка фар</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Возвращаем прозрачность и яркость свету.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <span class="text-xs text-gray-400">От <strong class="text-white text-base">60 BYN</strong></span>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-sparkles text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Полировка авто</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Восстановление лакокрасочного покрытия. Удаление царапин.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">По запросу</span>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="group bg-[#111111] border border-gray-800 p-8 hover:border-gray-500 transition-all duration-300 flex flex-col">
+                        <i class="fa-solid fa-car-burst text-3xl text-gray-400 mb-6 group-hover:text-white transition-colors"></i>
+                        <h3 class="text-xl font-bold mb-3 tracking-wide">Другие услуги</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">Перетяжка руля, антихром, атермальные пленки.</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <span class="text-xs text-gray-400 uppercase tracking-wider">Цена по запросу</span>
+                            <a href="#contacts" class="text-red-500 hover:text-white transition-colors text-xl"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio-preview" class="py-24 bg-[#0d0d0d] relative z-10 border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                    <div>
+                        <div class="accent-line"></div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                            Наши <span class="text-gray-500">работы</span>
+                        </h2>
+                        <p class="text-gray-400 max-w-xl text-sm md:text-base">
+                            Посмотрите, как мы преображаем автомобили.
+                        </p>
+                    </div>
+                    <button onclick="showPage('portfolio')" class="hidden md:inline-flex items-center justify-center px-6 py-3 border-2 border-gray-700 text-gray-300 font-bold text-sm uppercase tracking-wider hover:border-white hover:text-white transition-colors mt-6 md:mt-0">
+                        Смотреть все работы <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="showPage('portfolio')" class="gallery-preview group relative overflow-hidden aspect-square md:aspect-[4/5] block border border-gray-800 text-left w-full">
+                        <img src="images/tonirovka/1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=2070&auto=format&fit=crop';" alt="Тонировка" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-xl font-bold font-oswald text-white">Тонировка</h3>
+                            <p class="text-sm text-gray-300">Смотреть фото</p>
+                        </div>
+                    </button>
+                    <button onclick="showPage('portfolio')" class="gallery-preview group relative overflow-hidden aspect-square md:aspect-[4/5] block border border-gray-800 text-left w-full">
+                        <img src="images/keramika/1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552930294-6b595f4c2974?q=80&w=2070&auto=format&fit=crop';" alt="Керамика" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-xl font-bold font-oswald text-white">Керамика</h3>
+                            <p class="text-sm text-gray-300">Смотреть фото</p>
+                        </div>
+                    </button>
+                    <button onclick="showPage('portfolio')" class="gallery-preview group relative overflow-hidden aspect-square md:aspect-[4/5] block border border-gray-800 text-left w-full">
+                        <img src="images/polirovka/1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=2070&auto=format&fit=crop';" alt="Полировка" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <h3 class="text-xl font-bold font-oswald text-white">Полировка</h3>
+                            <p class="text-sm text-gray-300">Смотреть фото</p>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="mt-8 text-center md:hidden">
+                    <button onclick="showPage('portfolio')" class="inline-flex w-full items-center justify-center px-6 py-4 border-2 border-gray-700 text-gray-300 font-bold text-sm uppercase tracking-wider hover:border-white hover:text-white transition-colors">
+                        Смотреть все работы <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="py-24 bg-[#050505] relative z-10 border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <div>
+                        <div class="accent-line"></div>
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-8">
+                            Свяжитесь <span class="text-gray-500">с нами</span>
+                        </h2>
+                        
+                        <div class="space-y-6 text-gray-300">
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-location-dot text-red-600 text-xl mt-1 w-8"></i>
+                                <div>
+                                    <p class="font-bold text-white text-lg">Наш адрес</p>
+                                    <p class="text-gray-400">Республика Беларусь, г. Мозырь<br><span class="text-sm">(Точный адрес уточняйте по телефону)</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-phone text-red-600 text-xl mt-1 w-8"></i>
+                                <div>
+                                    <p class="font-bold text-white text-lg">Телефон</p>
+                                    <a href="tel:+375297368899" class="text-gray-400 hover:text-white transition-colors text-xl font-bold">+375 (29) 736-88-99</a>
+                                    <p class="text-sm text-gray-500 mt-1">Доступен Viber и WhatsApp</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-clock text-red-600 text-xl mt-1 w-8"></i>
+                                <div>
+                                    <p class="font-bold text-white text-lg">Режим работы</p>
+                                    <p class="text-gray-400">Пн - Сб: с 9:00 до 19:00<br>Вс: Выходной</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 flex gap-4">
+                            <a href="https://www.instagram.com/tonirovka_auto_mozyr" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center hover:border-red-500 hover:text-red-500 transition-colors">
+                                <i class="fa-brands fa-instagram text-xl"></i>
+                            </a>
+                            <a href="viber://chat?number=%2B375297368899" class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center hover:border-red-500 hover:text-red-500 transition-colors">
+                                <i class="fa-brands fa-viber text-xl"></i>
+                            </a>
+                            <a href="https://wa.me/375297368899" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center hover:border-red-500 hover:text-red-500 transition-colors">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#111111] p-8 md:p-10 border border-gray-800">
+                        <h3 class="text-2xl font-bold mb-2">Оставить заявку</h3>
+                        <p class="text-gray-500 text-sm mb-6">Заполните форму, и мы свяжемся с вами в ближайшее время.</p>
+                        
+                        <form id="contactForm" class="space-y-4" enctype="multipart/form-data">
+                            <input type="hidden" name="csrf_token" id="csrf_token_input" value="">
+                            
+                            <div>
+                                <input type="text" name="name" placeholder="Ваше имя" required class="form-input w-full px-4 py-3 text-sm">
+                            </div>
+                            
+                            <div>
+                                <input type="tel" name="phone" placeholder="Номер телефона" required class="form-input w-full px-4 py-3 text-sm">
+                            </div>
+                            
+                            <div>
+                                <select name="service" required class="form-input w-full px-4 py-3 text-sm appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Выберите услугу (обязательно)</option>
+                                    <option value="Тонировка">Тонировка</option>
+                                    <option value="Антигравийная пленка">Антигравийная пленка</option>
+                                    <option value="Керамика">Керамика</option>
+                                    <option value="Полировка фар">Полировка фар</option>
+                                    <option value="Полировка авто">Полировка авто</option>
+                                    <option value="Другое">Другое</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs text-gray-500 mb-1">Фото автомобиля (необязательно)</label>
+                                <input type="file" name="photo" id="photoInput" accept="image/*" class="form-input w-full px-4 py-3 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-red-600 file:text-white hover:file:bg-red-700">
+                                <div id="photoPreview" class="hidden mt-3 relative">
+                                    <img id="photoPreviewImg" src="" alt="Превью" class="w-full max-h-48 object-cover rounded-lg border border-gray-800">
+                                    <button type="button" id="removePhotoBtn" class="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-700 transition-colors" aria-label="Удалить фото">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start mt-4">
+                                <label class="flex items-center cursor-pointer text-xs text-gray-500 hover:text-gray-300 transition-colors">
+                                    <input type="checkbox" required class="custom-checkbox">
+                                    <span>Я согласен на обработку персональных данных и принимаю <a href="privacy.html" class="text-red-500 hover:text-white underline">Политику конфиденциальности</a></span>
+                                </label>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="btn-accent w-full py-4 text-center font-bold text-sm uppercase tracking-wider mt-2">
+                                Отправить заявку
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-8 bg-[#050505] border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="text-gray-600 text-xs text-center md:text-left">
+                        <p>&copy; <span id="currentYear"></span> DETAILING STD. Все права защищены.</p>
+                        <p class="mt-1">УНП ЕЕ5855932</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 text-xs text-gray-500">
+                        <a href="privacy.html" class="hover:text-white transition-colors underline decoration-gray-700 underline-offset-4">Политика конфиденциальности</a>
+                        <a href="offer.html" class="hover:text-white transition-colors underline decoration-gray-700 underline-offset-4">Публичный договор (оферта)</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= СТРАНИЦА ПОРТФОЛИО ================= -->
+    <div id="page-portfolio" class="page-section">
+        <nav class="w-full z-50 bg-[#0a0a0a] border-b border-gray-800">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between h-24">
+                    <div class="flex-shrink-0">
+                        <a href="#" onclick="showPage('home'); return false;" class="font-oswald text-3xl font-bold tracking-widest text-white hover:text-gray-300 transition-colors">
+                            DETAILING<span class="text-gray-500"> STD</span>
+                        </a>
+                    </div>
+                    <div class="hidden lg:flex space-x-10">
+                        <a href="#" onclick="showPage('home'); return false;" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">На главную</a>
+                        <a href="#tonirovka" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Тонировка</a>
+                        <a href="#keramika" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Керамика</a>
+                        <a href="#polirovka" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Полировка</a>
+                    </div>
+                    <div class="hidden lg:flex">
+                        <a href="#" onclick="showPage('home'); return false;" class="text-sm font-bold uppercase tracking-wider border-b-2 border-red-600 pb-1 hover:text-red-500 hover:border-red-500 transition-colors">
+                            Записаться
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class="py-20 bg-[#0a0a0a] text-center px-6">
+            <div class="accent-line mx-auto"></div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">
+                Наше <span class="text-gray-500">портфолио</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
+                Реальные результаты нашей работы. Оцените уровень нашего мастерства.
+            </p>
+        </header>
+
+        <section id="tonirovka" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fa-solid fa-layer-group text-red-600 mr-4 text-2xl"></i> Тонировка
+                </h2>
+                <div id="gallery-tonirovka" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="keramika" class="py-16 border-t border-gray-900 bg-[#0a0a0a]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fa-solid fa-droplet text-red-600 mr-4 text-2xl"></i> Керамика
+                </h2>
+                <div id="gallery-keramika" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="polirovka" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fa-solid fa-sparkles text-red-600 mr-4 text-2xl"></i> Полировка
+                </h2>
+                <div id="gallery-polirovka" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="antigrav" class="py-16 border-t border-gray-900 bg-[#0a0a0a]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fa-solid fa-shield-halved text-red-600 mr-4 text-2xl"></i> Антигравийная пленка
+                </h2>
+                <div id="gallery-antigrav" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section id="far" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fa-solid fa-lightbulb text-red-600 mr-4 text-2xl"></i> Полировка фар
+                </h2>
+                <div id="gallery-far" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-[#050505] text-center border-t border-gray-900 px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Хотите такой же результат?</h2>
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto">Запишитесь на консультацию, и мы подберем лучшие решения.</p>
+            <button onclick="showPage('home')" class="inline-block bg-white text-black px-10 py-4 font-bold text-sm uppercase tracking-wider hover:bg-red-600 hover:text-white transition-colors border-2 border-white hover:border-red-600">
+                Оставить заявку
+            </button>
+        </section>
+
+        <footer class="py-8 bg-[#050505] border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center text-xs text-gray-600">
+                <p>&copy; <span id="currentYear"></span> DETAILING STD. Все права защищены. | <a href="#" onclick="showPage('home'); return false;" class="hover:text-white transition-colors">Вернуться на главную</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= СКРИПТЫ ================= -->
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('#currentYear').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+
+        function loadGallery(containerId, folderName, maxPhotos = 30) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 1; i <= maxPhotos; i++) {
+                const div = document.createElement('div');
+                div.className = "gallery-item overflow-hidden bg-[#111] aspect-[4/3] relative group cursor-pointer border border-gray-800 hover:border-gray-600 transition-colors";
+                const img = document.createElement('img');
+                img.className = "w-full h-full object-cover";
+                img.alt = `${folderName} фото ${i}`;
+                img.src = `images/${folderName}/${i}.jpg`;
+                img.onerror = function() {
+                    if (this.src.endsWith('.jpg')) {
+                        this.src = `images/${folderName}/${i}.png`;
+                    } else if (this.src.endsWith('.png')) {
+                        this.src = `images/${folderName}/${i}.jpeg`;
+                    } else {
+                        div.remove();
+                    }
+                };
+                div.onclick = function() { window.open(img.src, '_blank'); };
+                div.appendChild(img);
+                container.appendChild(div);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGallery('gallery-tonirovka', 'tonirovka');
+            loadGallery('gallery-keramika', 'keramika');
+            loadGallery('gallery-polirovka', 'polirovka');
+            loadGallery('gallery-antigrav', 'antigrav');
+            loadGallery('gallery-far', 'far');
+        });
+
+        const burgerBtn = document.getElementById('burgerBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (burgerBtn && mobileMenu) {
+            burgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+            closeMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        }
+        function closeMenu() {
+            if (mobileMenu) mobileMenu.classList.remove('open');
+        }
+
+        fetch('get_token.php')
+            .then(r => r.json())
+            .then(data => {
+                const input = document.getElementById('csrf_token_input');
+                if (input) input.value = data.csrf_token;
+            })
+            .catch(() => {});
+
+        const form = document.getElementById('contactForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitBtn = document.getElementById('submitBtn');
+                const originalBtnText = submitBtn.innerText;
+                submitBtn.innerText = 'Отправка...';
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+                const formData = new FormData(form);
+
+                fetch('send.php', { method: 'POST', body: formData })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            alert('Спасибо! Ваша заявка отправлена. Мы скоро свяжемся с вами.');
+                            form.reset();
+                            const photoPreview = document.getElementById('photoPreview');
+                            if (photoPreview) photoPreview.classList.add('hidden');
+                        } else {
+                            alert('Ошибка: ' + data.message);
+                        }
+                    })
+                    .catch(() => alert('Произошла ошибка при отправке. Проверьте соединение.'))
+                    .finally(() => {
+                        submitBtn.innerText = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    });
+            });
+        }
+
+        const photoInput = document.getElementById('photoInput');
+        const photoPreview = document.getElementById('photoPreview');
+        const photoPreviewImg = document.getElementById('photoPreviewImg');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+        if (photoInput) {
+            photoInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        photoPreviewImg.src = e.target.result;
+                        photoPreview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    photoPreview.classList.add('hidden');
+                    photoPreviewImg.src = '';
+                }
+            });
+        }
+
+        if (removePhotoBtn) {
+            removePhotoBtn.addEventListener('click', function() {
+                photoInput.value = '';
+                photoPreview.classList.add('hidden');
+                photoPreviewImg.src = '';
+            });
+        }
+    </script>
+</body>
+                      </html>
