@@ -1,1 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тонировка | DETAILING STD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #ffffff; margin: 0; padding: 0; overflow-x: hidden; }
+        h1, h2, h3, .font-oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .accent-line { width: 60px; height: 4px; background-color: #dc2626; margin-bottom: 20px; }
+        .gallery-item img { transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+    </style>
+</head>
+<body class="antialiased">
 
+    <nav class="w-full z-50 bg-[#0a0a0a] border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <a href="index.html" class="font-oswald text-3xl font-bold tracking-widest text-white hover:text-gray-300 transition-colors">
+                    DETAILING<span class="text-gray-500"> STD</span>
+                </a>
+                <div class="hidden lg:flex space-x-10">
+                    <a href="index.html" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">На главную</a>
+                    <a href="portfolio.html" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Все работы</a>
+                </div>
+                <a href="index.html#contacts" class="text-sm font-bold uppercase tracking-wider border-b-2 border-red-600 pb-1 hover:text-red-500 hover:border-red-500 transition-colors">
+                    Записаться
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-16 bg-[#0a0a0a] text-center px-6">
+        <div class="accent-line mx-auto"></div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">Тонировка</h1>
+        <p class="text-gray-400 text-sm">Работы по тонировке автомобилей</p>
+    </header>
+
+    <section class="py-12 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div id="gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-[#050505] border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center text-xs text-gray-600">
+            <p>&copy; <span id="currentYear"></span> DETAILING STD. Все права защищены. | <a href="portfolio.html" class="hover:text-white transition-colors">Все работы</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('#currentYear').forEach(el => el.textContent = new Date().getFullYear());
+
+        function loadGallery(containerId, folderName, maxPhotos = 30) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            for (let i = 1; i <= maxPhotos; i++) {
+                const div = document.createElement('div');
+                div.className = "gallery-item overflow-hidden bg-[#111] aspect-[4/3] relative group cursor-pointer border border-gray-800 hover:border-gray-600 transition-colors";
+                const img = document.createElement('img');
+                img.className = "w-full h-full object-cover";
+                img.alt = `${folderName} фото ${i}`;
+                img.src = `images/${folderName}/${i}.jpg`;
+                img.onerror = function() {
+                    if (this.src.endsWith('.jpg')) {
+                        this.src = `images/${folderName}/${i}.png`;
+                    } else if (this.src.endsWith('.png')) {
+                        this.src = `images/${folderName}/${i}.jpeg`;
+                    } else {
+                        div.remove();
+                    }
+                };
+                div.onclick = function() { window.open(img.src, '_blank'); };
+                div.appendChild(img);
+                container.appendChild(div);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGallery('gallery', 'tonirovka');
+        });
+    </script>
+</body>
+</html>
