@@ -1,0 +1,18 @@
+# Принудительный HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Заголовки безопасности
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+# Запрет листинга директорий
+Options -Indexes
+
+# Закрыть доступ к логам и системным файлам
+<FilesMatch "\.(log|env|ini|sh)$">
+    Require all denied
+</FilesMatch>
