@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | DETAILING STD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0a0a0a; color: #ffffff; margin: 0; padding: 0; overflow-x: hidden; }
+        h1, h2, h3, .font-oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        .accent-line { width: 60px; height: 4px; background-color: #dc2626; margin-bottom: 20px; }
+        .gallery-item img { transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.3s; }
+        .gallery-item:hover::after { background: rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="w-full z-50 bg-[#0a0a0a] border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <a href="index.html" class="font-oswald text-3xl font-bold tracking-widest text-white hover:text-gray-300 transition-colors">
+                    DETAILING<span class="text-gray-500"> STD</span>
+                </a>
+                <div class="hidden lg:flex space-x-10">
+                    <a href="index.html" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">На главную</a>
+                    <a href="#tonirovka" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Тонировка</a>
+                    <a href="#keramika" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Керамика</a>
+                    <a href="#polirovka" class="text-sm font-semibold tracking-wider hover:text-gray-400 transition-colors uppercase">Полировка</a>
+                </div>
+                <a href="index.html#contacts" class="text-sm font-bold uppercase tracking-wider border-b-2 border-red-600 pb-1 hover:text-red-500 hover:border-red-500 transition-colors">
+                    Записаться
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-20 bg-[#0a0a0a] text-center px-6">
+        <div class="accent-line mx-auto"></div>
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">
+            Наше <span class="text-gray-500">портфолио</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
+            Реальные результаты нашей работы. Оцените уровень нашего мастерства.
+        </p>
+    </header>
+
+    <section id="tonirovka" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <i class="fa-solid fa-layer-group text-red-600 mr-4 text-2xl"></i> Тонировка
+            </h2>
+            <div id="gallery-tonirovka" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <section id="keramika" class="py-16 border-t border-gray-900 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <i class="fa-solid fa-droplet text-red-600 mr-4 text-2xl"></i> Керамика
+            </h2>
+            <div id="gallery-keramika" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <section id="polirovka" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <i class="fa-solid fa-sparkles text-red-600 mr-4 text-2xl"></i> Полировка
+            </h2>
+            <div id="gallery-polirovka" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <section id="antigrav" class="py-16 border-t border-gray-900 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <i class="fa-solid fa-shield-halved text-red-600 mr-4 text-2xl"></i> Антигравийная пленка
+            </h2>
+            <div id="gallery-antigrav" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <section id="far" class="py-16 border-t border-gray-900 bg-[#0d0d0d]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <i class="fa-solid fa-lightbulb text-red-600 mr-4 text-2xl"></i> Полировка фар
+            </h2>
+            <div id="gallery-far" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#050505] text-center border-t border-gray-900 px-6">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Хотите такой же результат?</h2>
+        <p class="text-gray-400 mb-8 max-w-xl mx-auto">Запишитесь на консультацию, и мы подберем лучшие решения.</p>
+        <a href="index.html#contacts" class="inline-block bg-white text-black px-10 py-4 font-bold text-sm uppercase tracking-wider hover:bg-red-600 hover:text-white transition-colors border-2 border-white hover:border-red-600">
+            Оставить заявку
+        </a>
+    </section>
+
+    <footer class="py-8 bg-[#050505] border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center text-xs text-gray-600">
+            <p>&copy; <span id="currentYear"></span> DETAILING STD. Все права защищены. | <a href="index.html" class="hover:text-white transition-colors">Вернуться на главную</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('#currentYear').forEach(el => el.textContent = new Date().getFullYear());
+
+        function loadGallery(containerId, folderName, maxPhotos = 30) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 1; i <= maxPhotos; i++) {
+                const div = document.createElement('div');
+                div.className = "gallery-item overflow-hidden bg-[#111] aspect-[4/3] relative group cursor-pointer border border-gray-800 hover:border-gray-600 transition-colors";
+                const img = document.createElement('img');
+                img.className = "w-full h-full object-cover";
+                img.alt = `${folderName} фото ${i}`;
+                img.src = `images/${folderName}/${i}.jpg`;
+                img.onerror = function() {
+                    if (this.src.endsWith('.jpg')) {
+                        this.src = `images/${folderName}/${i}.png`;
+                    } else if (this.src.endsWith('.png')) {
+                        this.src = `images/${folderName}/${i}.jpeg`;
+                    } else {
+                        div.remove();
+                    }
+                };
+                div.onclick = function() { window.open(img.src, '_blank'); };
+                div.appendChild(img);
+                container.appendChild(div);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGallery('gallery-tonirovka', 'tonirovka');
+            loadGallery('gallery-keramika', 'keramika');
+            loadGallery('gallery-polirovka', 'polirovka');
+            loadGallery('gallery-antigrav', 'antigrav');
+            loadGallery('gallery-far', 'far');
+        });
+    </script>
+</body>
+</html>
